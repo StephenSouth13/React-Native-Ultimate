@@ -1,0 +1,34 @@
+import React from 'react';
+import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+
+interface ButtonProps {
+  title: string;
+  onPress: () => void;
+  style?: object;
+  textStyle?: object;
+}
+
+const Button: React.FC<ButtonProps> = ({ title, onPress, style, textStyle }) => {
+  return (
+    <TouchableOpacity style={[styles.button, style]} onPress={onPress}>
+      <Text style={[styles.text, textStyle]}>{title}</Text>
+    </TouchableOpacity>
+  );
+};
+
+const styles = StyleSheet.create({
+  button: {
+    backgroundColor: '#0C3C78', // Primary brand color
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 5,
+    alignItems: 'center',
+  },
+  text: {
+    color: '#FFFFFF', // White text color
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+});
+
+export default Button;
